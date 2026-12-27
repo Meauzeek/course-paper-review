@@ -1,0 +1,62 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const entry=$('entry'), input=$('code'), msg=$('msg'), open=$('open');
+  const storageKey = 'course-paper-review:desk:v1';
+  const url=new URL(location.href);
+  const section = ({water:'water',bio:'bio'})[url.searchParams.get('p')];
+  const book = ['water','bio'].includes(section) ? section : 'library';
+  const fragment = new URLSearchParams(url.hash.slice(1));
+  const supplied = fragment.get('k');
+  if(fragment.has('k')) history.replaceState(null,'',url.pathname+url.search);
+  function stored() {try {return sessionStorage.getItem(storageKey)} catch {return null}}
+  function clear() {try {sessionStorage.removeItem(storageKey)} catch {}}
+  if(url.searchParams.get('lock')==='1'){
+    clear();history.replaceState(null,'',url.pathname);
+  }
+  for(let i=0;i<22;i++){
+    const wave=document.createElementNS('http://www.w3.org/2000/svg','use');
+    wave.setAttribute('href','#line');wave.setAttribute('transform','translate('+(-i*.72)+' '+(i*3.7-32)+')');
+    $('tides').append(wave);
+  }
+  function retry(text=''){
+    msg.textContent=text;msg.className=text?'error':'';
+    entry.hidden=false;open.disabled=false;input.value='';
+  }
+  async function unlock(text){
+    let k=text.trim();
+    if(k.includes('#')) k=new URLSearchParams(k.slice(k.indexOf('#')+1)).get('k')||'';
+    if(!/^[\w-]{43}$/.test(k))return retry('请检查访问码是否完整。');
+    if(!window.crypto?.subtle)return retry('请使用支持 Web Crypto 的浏览器，通过 HTTPS 打开网站。');
+    open.disabled=true;msg.textContent='正在读取加密文件…';msg.className='';
+    let html;
+    try {
+      const manifest=await fetch('./data/map.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!manifest.ok)throw Error();
+      const path=(await manifest.json())[book];
+      if(!/^[a-f0-9]{24}\.bin$/.test(path))throw Error();
+      const res=await fetch('./data/'+path,{credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!res.ok)throw Error();
+      const bytes=new Uint8Array(await res.arrayBuffer());
+      if(bytes.length<28)throw Error();
+      msg.textContent='正在浏览器中解锁…';
+      const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+      const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+      const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode('paper-review:v1:'+book)},key,bytes.slice(12));
+      html=new TextDecoder('utf-8',{fatal:true}).decode(payload);
+      if(!/^<!doctype html>/i.test(html.trimStart()))throw Error();
+    }catch(err){
+      if(err.name==='OperationError'){if(k===stored())clear();return retry('访问码与当前版本不匹配，请使用最新私人链接。')}
+      return retry('暂时无法加载审阅文件，请检查网络后重试。');
+    }
+    try{sessionStorage.setItem(storageKey,k)}catch{}
+    input.value='';
+    document.open();
+    document.write(html);
+    document.close();
+  }
+  entry.addEventListener('submit',event=>{event.preventDefault();unlock(input.value)});
+  addEventListener('pageshow',event=>{if(event.persisted&&!stored())location.reload()});
+  const k=supplied||stored();
+  if(k)unlock(k);else retry();
+})();

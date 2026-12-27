@@ -1,0 +1,12 @@
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/desk.css
+!/desk.js
+!/README.md
+!/robots.txt
+!/data/
+/data/*
+!/data/*.bin
+!/data/map.json

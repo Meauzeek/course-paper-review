@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f5f9fa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>课程论文审阅</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./desk.css">
+<script src="./desk.js" defer></script>
+</head>
+<body>
+<header><div class="bar"><span class="sign" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5q6-2 10 1 4-3 10-1v14q-6-2-10 1-4-3-10-1zM12 6v14"/></svg></span><b>课程论文审阅</b><span class="label">期刊版</span></div></header>
+<main>
+ <section>
+  <div class="banner">
+   <svg aria-hidden="true" viewBox="0 0 540 110" preserveAspectRatio="xMidYMid slice"><defs><path id="line" d="M-15 81C76 122 116 89 192 74S308 91 378 56 484 2 566 32" fill="none" stroke="currentColor" stroke-width="1.15"/></defs><g id="tides"></g></svg>
+   <div class="tag"><svg width="15" height="17" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="14" height="11" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3M10 13v3"/></svg>私人审阅</div>
+  </div>
+  <div class="panel">
+   <h1>打开审阅台</h1>
+   <p id="help">输入访问码，或粘贴完整的私人链接。</p>
+   <form id="entry" hidden>
+    <label for="code">访问码</label>
+    <input id="code" type="password" placeholder="访问码或私人链接" required autocomplete="off" spellcheck="false" aria-describedby="help msg" autocapitalize="off">
+    <button id="open" type="submit">进入审阅台 <span aria-hidden="true">→</span></button>
+   </form>
+   <p id="msg" role="status" aria-live="polite">正在打开…</p>
+   <noscript><p>在浏览器中启用 JavaScript 后即可审阅。</p></noscript>
+   <p class="foot">批注保存在当前浏览器中。换设备前，请先导出批注 JSON。</p>
+  </div>
+ </section>
+</main>
+</body></html>
