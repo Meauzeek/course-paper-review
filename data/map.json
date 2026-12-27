@@ -1,5 +1,25 @@
 {
   "library": "1510cc50f00a1515677c48e5.bin",
   "water": "a7c5dbbb791ee2af883ed5ed.bin",
-  "bio": "c34fd2ec9b5df349f92f2780.bin"
+  "bio": "c34fd2ec9b5df349f92f2780.bin",
+  "chunks": {
+    "library": [
+      "03064fed1fb8cf2a4afe4e3b.bin"
+    ],
+    "water": [
+      "c13acf47720480d7d9635788.bin",
+      "e2767ee24759237acbc82761.bin",
+      "8d6ded359dff4b00f7f1f40f.bin",
+      "fbad87030419c1c453d64fe9.bin"
+    ],
+    "bio": [
+      "e93da18c5adcff3b86d187f1.bin",
+      "168223ce6cf6a5335f0864e7.bin",
+      "e8beecaba2433274f1058769.bin",
+      "8a8f72e7074f5658b0e8838c.bin",
+      "72f9bcf1efa8be2e08155124.bin",
+      "b24425c06da0c367cba105ff.bin",
+      "24a321e7d2e4d33ddc1d4d6e.bin"
+    ]
+  }
 }
