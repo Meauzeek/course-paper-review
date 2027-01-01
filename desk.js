@@ -4,8 +4,8 @@
   const entry=$('entry'), input=$('code'), msg=$('msg'), open=$('open');
   const storageKey = 'course-paper-review:desk:v1';
   const url=new URL(location.href);
-  const section = ({water:'water',bio:'bio'})[url.searchParams.get('p')];
-  const book = ['water','bio'].includes(section) ? section : 'library';
+  const section = ({water:'water',bio:'bio',dialect:'dialect'})[url.searchParams.get('p')];
+  const book = ['water','bio','dialect'].includes(section) ? section : 'library';
   const fragment = new URLSearchParams(url.hash.slice(1));
   const supplied = fragment.get('k');
   if(fragment.has('k')) history.replaceState(null,'',url.pathname+url.search);
@@ -31,7 +31,7 @@
     open.disabled=true;msg.textContent='正在读取加密文件…';msg.className='';
     let html, loadSheet;
     try {
-      const manifest=await fetch('./data/map.json?v=2',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+      const manifest=await fetch('./data/map.json?v=3',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
       if(!manifest.ok)throw Error();
       const files=(await manifest.json()).chunks[book];
       const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
